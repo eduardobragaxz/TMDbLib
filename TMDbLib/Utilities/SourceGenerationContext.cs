@@ -85,6 +85,7 @@ namespace TMDbLib.Utilities;
 [JsonSerializable(typeof(TmdbMediaSummary))]
 [JsonSerializable(typeof(SearchContainer<TmdbEntity>))]
 [JsonSerializable(typeof(SearchContainer<SearchPerson>))]
+[JsonSerializable(typeof(TMDbLib.Objects.Requests.RequestTokenRequest))]
 internal partial class SourceGenerationContext : JsonSerializerContext
 {
 }
