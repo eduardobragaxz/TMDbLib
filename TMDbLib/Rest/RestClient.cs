@@ -41,8 +41,7 @@ internal sealed class RestClient : IDisposable
             httpMessageHandler = handler;
         }
 
-        HttpClient = new (httpMessageHandler);
-        HttpClient.DefaultRequestHeaders.ConnectionClose = true;
+        HttpClient = new HttpClient(httpMessageHandler);
     }
 
     internal Uri BaseUrl { get; }
@@ -53,7 +52,7 @@ internal sealed class RestClient : IDisposable
 
     internal IWebProxy? Proxy { get; private set; }
 
-    internal static HttpClient HttpClient { get; private set; }
+    internal HttpClient HttpClient { get; private set; }
 
     public int MaxRetryCount
     {

@@ -243,7 +243,7 @@ public partial class TMDbClient : IDisposable
     {
         var url = GetImageUrl(size, filePath, useSsl);
 
-        using var response = await RestClient.HttpClient.GetAsync(url, HttpCompletionOption.ResponseContentRead, token).ConfigureAwait(false);
+        using var response = await _client.HttpClient.GetAsync(url, HttpCompletionOption.ResponseContentRead, token).ConfigureAwait(false);
         response.EnsureSuccessStatusCode();
 
         return await response.Content.ReadAsByteArrayAsync(token).ConfigureAwait(false);

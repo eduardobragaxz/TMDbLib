@@ -1,8 +1,7 @@
 using System.IO;
 using System.Net.Http;
-using System.Text.Json;
 using System.Threading.Tasks;
-using TMDbLib.Utilities;
+using TMDbLib.Utilities.Serializer;
 
 namespace TMDbLib.Rest;
 
@@ -26,7 +25,6 @@ internal class RestResponse<T> : RestResponse
         }
 
         using Stream content = await GetContent().ConfigureAwait(false);
-         string contents = await GetContentString().ConfigureAwait(false);
         var result = _client.Serializer.Deserialize<T>(content);
 
         return result is T typed ? typed : default;
